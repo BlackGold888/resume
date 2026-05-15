@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Резюме — Senior Fullstack разработчик</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2336;
+    --accent: #4f8ef7;
+    --accent2: #7c5af5;
+    --accent3: #33e8b0;
+    --text: #e8eaf0;
+    --muted: #8a90a8;
+    --border: #272d42;
+    --tag-bg: #1a2240;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Golos Text', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .contacts span::before {
+    content: attr(data-icon) ' ';
+  }
+
+  .exp-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 16px;
+    padding: 18px 22px;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 110px;
+  }
+
+  .exp-badge .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .exp-badge .label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    color: #c8cce0;
+    font-size: 14.5px;
+  }
+
+  /* ── JOB ── */
+  .job {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2));
+  }
+
+  .job:hover {
+    border-color: var(--accent);
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .job-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .job-period {
+    font-size: 12px;
+    color: var(--accent3);
+    background: rgba(51, 232, 176, 0.1);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .job-company {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .achievements {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .achievements li {
+    font-size: 14px;
+    color: #b0b8d0;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .achievements li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+    top: 1px;
+  }
+
+  .achievements li strong {
+    color: var(--text);
+  }
+
+  /* ── SKILLS / TAGS ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: #b8c0dc;
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(79,142,247,0.08);
+  }
+
+  .tag.accent {
+    background: rgba(79,142,247,0.12);
+    border-color: rgba(79,142,247,0.35);
+    color: var(--accent);
+  }
+
+  /* ── STACK GROUPS ── */
+  .stack-group {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px 16px;
+    align-items: start;
+    margin-bottom: 10px;
+  }
+
+  .stack-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    padding-top: 5px;
+    text-align: right;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .edu-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .edu-degree {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .edu-uni {
+    color: var(--accent);
+    font-size: 13.5px;
+    margin-bottom: 2px;
+  }
+
+  .edu-meta {
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* ── KEY METRICS ── */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 0;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .metric-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .metric-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 24px 16px 48px; }
+    .header { grid-template-columns: 1fr; }
+    .exp-badge { display: none; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .stack-group { grid-template-columns: 1fr; }
+    .stack-label { text-align: left; }
+  }
+
+  /* print */
+  @media print {
+    body { background: #fff; color: #111; }
+    .job, .about, .edu-card, .metric-card { background: #f9f9f9; border-color: #ddd; }
+    .name { -webkit-text-fill-color: #1a2de0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="name">Хамид Ал-Аккхали</div>
+      <div class="title">Senior Fullstack разработчик</div>
+      <div class="contacts">
+        <span data-icon="📧">khamidalakkhali@gmail.com</span>
+        <span data-icon="📱">+998 94 381 80 01</span>
+        <span data-icon="📍">Удалённо</span>
+        <span data-icon="🐙"><a href="https://github.com/BlackGold888?tab=repositories" style="color:inherit;text-decoration:none;">GitHub</a></span>
+        <span data-icon="💼"><a href="https://www.linkedin.com/in/khamid-al-akkhali-0b0a11178/" style="color:inherit;text-decoration:none;">LinkedIn</a></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- О СЕБЕ -->
+  <div class="section">
+    <div class="section-title">О себе</div>
+    <div class="about">
+      Senior Fullstack-разработчик с 6+ годами коммерческого опыта. Специализируюсь на разработке высоконагруженных SaaS-платформ на Laravel, проектировании масштабируемых архитектур и интеграции сложных API-систем. Имею опыт технического руководства командами, построения отказоустойчивых бэкендов и автоматизации бизнес-процессов. Работаю с блокчейном, платёжными системами и интеграцией ИИ.
+    </div>
+  </div>
+
+  <!-- КЛЮЧЕВЫЕ МЕТРИКИ -->
+  <div class="section">
+    <div class="section-title">Ключевые достижения</div>
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-num">2 500+</div>
+        <div class="metric-desc">провайдеров интегрировано в единую систему SMMQuest</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">6+</div>
+        <div class="metric-desc">лет в коммерческой fullstack-разработке</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">10+</div>
+        <div class="metric-desc">платёжных систем: Stripe, Crypto, PayPal и др.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОПЫТ РАБОТЫ -->
+  <div class="section">
+    <div class="section-title">Опыт работы</div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Senior Fullstack-разработчик / Технический лид</div>
+        <div class="job-period">Дек 2022 — настоящее время · 3 г. 6 мес.</div>
+      </div>
+      <div class="job-company">Самозанятый / Фриланс (удалённо)</div>
+      <ul class="achievements">
+        <li>Разработал и запустил <strong>SMMQuest</strong> — высоконагруженную SaaS-платформу с интеграцией <strong>2 500+ внешних провайдеров</strong> в единую систему</li>
+        <li>Спроектировал отказоустойчивую архитектуру для обработки тысяч одновременных запросов и координации API в реальном времени</li>
+        <li>Реализовал <strong>асинхронную очередь задач</strong> на базе Laravel Queues / Redis для стабильной работы под высокой нагрузкой</li>
+        <li>Подключил мультишлюзовые платёжные интеграции: <strong>Stripe, PayPal, Google Pay, Apple Pay, Coinbase, CryptoMus, Perfect Money</strong></li>
+        <li>Разработал систему дашбордов и отчётности в реальном времени для мониторинга бизнес-метрик</li>
+        <li>Построил автоматизацию бизнес-процессов через <strong>n8n, Webhooks, Zapier, Make</strong></li>
+        <li>Настроил инфраструктуру на <strong>AWS (EC2, Lambda, S3)</strong>, внедрил Docker и CI/CD-пайплайн</li>
+        <li>Интегрировал ИИ-инструменты для автоматизации, поиска и оптимизации рабочих процессов</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Node.js Blockchain-разработчик</div>
+        <div class="job-period">Дек 2021 — Дек 2022 · 1 год 1 мес.</div>
+      </div>
+      <div class="job-company">Crypton · Удалённо</div>
+      <ul class="achievements">
+        <li>Разрабатывал бэкенд-приложения на <strong>Node.js / TypeScript</strong> с интеграцией блокчейн-технологий</li>
+        <li>Реализовал смарт-контракты на <strong>Solidity</strong>: стандарты ERC20, ERC721, ERC1155, функциональность маркетплейса</li>
+        <li>Обеспечил обработку транзакций в сетях <strong>BTC, LTC, ETH, BNB, TRON</strong> с учётом задержек подтверждений блокчейна</li>
+        <li>Построил систему трекинга статусов транзакций и синхронизации с базой данных в реальном времени через <strong>WebSocket</strong></li>
+        <li>Работал со стеком: <strong>PostgreSQL, Sequelize ORM, Joi, Swagger/OpenAPI, Web3.js</strong></li>
+        <li>Разрабатывал фильтры для обнаружения транзакций клиентов напрямую из блокчейна</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div class="job-title">Fullstack PHP/Laravel-разработчик</div>
+        <div class="job-period">Янв 2020 — Дек 2021 · 2 года</div>
+      </div>
+      <div class="job-company">Коммерческая разработка</div>
+      <ul class="achievements">
+        <li>Разрабатывал корпоративные сайты и интернет-магазины на <strong>PHP / Laravel</strong></li>
+        <li>Реализовывал новый функционал, исправлял баги, оптимизировал производительность</li>
+        <li>Работал с полным циклом разработки: от проектирования до деплоя</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ТЕХНИЧЕСКИЙ СТЕК -->
+  <div class="section">
+    <div class="section-title">Технический стек</div>
+
+    <div class="stack-group">
+      <div class="stack-label">Бэкенд</div>
+      <div class="tags">
+        <span class="tag accent">PHP / Laravel</span>
+        <span class="tag accent">Node.js / Express</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Symfony</span>
+        <span class="tag">CodeIgniter</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Фронтенд</div>
+      <div class="tags">
+        <span class="tag accent">React / Next.js</span>
+        <span class="tag">TailwindCSS</span>
+        <span class="tag">Bootstrap</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Базы данных</div>
+      <div class="tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Блокчейн</div>
+      <div class="tags">
+        <span class="tag">Solidity</span>
+        <span class="tag">Web3.js</span>
+        <span class="tag">ERC20 / ERC721</span>
+        <span class="tag">BTC / ETH / TRON</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Облако и DevOps</div>
+      <div class="tags">
+        <span class="tag">AWS (EC2, S3, Lambda)</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Git / Bitbucket</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Автоматизация</div>
+      <div class="tags">
+        <span class="tag">n8n</span>
+        <span class="tag">Zapier</span>
+        <span class="tag">Make</span>
+        <span class="tag">Webhooks</span>
+        <span class="tag">Airtable</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-label">Платежи</div>
+      <div class="tags">
+        <span class="tag">Stripe</span>
+        <span class="tag">PayPal</span>
+        <span class="tag">Coinbase</span>
+        <span class="tag">CryptoMus</span>
+        <span class="tag">Perfect Money</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- КЛЮЧЕВЫЕ НАВЫКИ -->
+  <div class="section">
+    <div class="section-title">Ключевые компетенции</div>
+    <div class="tags">
+      <span class="tag">Высоконагруженные системы</span>
+      <span class="tag">SaaS-архитектура</span>
+      <span class="tag">API-интеграции</span>
+      <span class="tag">Асинхронная обработка (Queues)</span>
+      <span class="tag">Блокчейн / Web3</span>
+      <span class="tag">Платёжные системы</span>
+      <span class="tag">ИИ-интеграция</span>
+      <span class="tag">Техническое руководство</span>
+      <span class="tag">Микросервисы</span>
+      <span class="tag">REST / WebSocket API</span>
+    </div>
+  </div>
+
+  <!-- ОБРАЗОВАНИЕ -->
+  <div class="section">
+    <div class="section-title">Образование</div>
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Бакалавр — Computer Science (240 ECTS)</div>
+        <div class="edu-uni">Transport and Telecommunication Institute (TSI), Рига, Латвия</div>
+        <div class="edu-meta">2010 — 2014 · Диплом международного образца (Bologna Process)</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
